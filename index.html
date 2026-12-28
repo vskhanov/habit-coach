@@ -82,7 +82,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Onboarding */
+    /* Onboarding & Name Gate */
     .badge {
       display: inline-block;
       align-self: flex-start;
@@ -108,6 +108,19 @@
       font-size: 15px;
       line-height: 1.5;
       margin-bottom: 24px;
+    }
+
+    .name-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 0 12px;
+    }
+
+    .name-input-wrap {
+      width: 100%;
+      margin: 18px 0 20px;
     }
 
     .chips {
@@ -140,7 +153,7 @@
     }
 
     input[type="text"], textarea {
-      flex: 1;
+      width: 100%;
       background: var(--bg-secondary);
       border: 1px solid var(--card-border);
       border-radius: 14px;
@@ -149,6 +162,9 @@
       font-size: 15px;
       outline: none;
       transition: border-color 0.2s;
+    }
+    .input-row input[type="text"] {
+      flex: 1;
     }
     input[type="text"]:focus, textarea:focus {
       border-color: var(--accent);
@@ -191,7 +207,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
+    }
+    .top-bar-right {
+      display: flex;
+      gap: 8px;
     }
     .streak-pill {
       display: flex;
@@ -218,7 +239,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 0 24px;
+      padding: 16px 0 24px;
+    }
+
+    .user-greeting {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     .avatar {
@@ -483,10 +510,37 @@
 </head>
 <body class="mood-calm">
   <div class="app">
+    <!-- SCREEN 0: NAME GATE -->
+    <section id="screen-name" class="screen active">
+      <div class="badge">Шаг 1 из 2 • Знакомство</div>
+      <div class="name-hero">
+        <div class="avatar" style="width: 116px; height: 116px; border-radius: 36px; margin-bottom: 20px;">
+          <div class="eyes" style="gap: 18px;">
+            <div class="eye" style="width: 19px; height: 23px;"></div>
+            <div class="eye" style="width: 19px; height: 23px;"></div>
+          </div>
+          <div class="mouth" style="width: 24px;"></div>
+        </div>
+        <h1>Как тебя зовут?</h1>
+        <p class="subtitle" style="margin-bottom: 8px;">Запишу в дело. Так мне будет проще обращаться к тебе, когда ты сольёшься.</p>
+      </div>
+
+      <div class="name-input-wrap">
+        <input type="text" id="user-name-input" placeholder="Например, Артём" maxlength="24" autocomplete="given-name" />
+      </div>
+
+      <div style="margin-top: auto;">
+        <button type="button" class="btn" id="btn-save-name" disabled>Продолжить</button>
+      </div>
+    </section>
+
     <!-- SCREEN 1: ONBOARDING -->
-    <section id="screen-onboarding" class="screen active">
-      <div class="badge">MVP • Строгий друг</div>
-      <h1>Выбери, за чем я буду следить</h1>
+    <section id="screen-onboarding" class="screen">
+      <div class="top-bar">
+        <div class="badge" style="margin:0;">Шаг 2 из 2 • Привычки</div>
+        <button type="button" class="icon-btn" id="btn-change-name-onboarding">Сменить имя</button>
+      </div>
+      <h1 style="margin-top: 12px;">Выбери, за чем я буду следить</h1>
       <p class="subtitle">Без ванильных цитат и поглаживаний по головке. Отмечай до 3 привычек или добавь свою.</p>
 
       <div class="chips" id="preset-chips">
@@ -511,10 +565,14 @@
     <section id="screen-dashboard" class="screen">
       <div class="top-bar">
         <div class="streak-pill">🔥 <span id="streak-count">0</span> дн. подряд</div>
-        <button type="button" class="icon-btn" id="btn-open-share">В сторис</button>
+        <div class="top-bar-right">
+          <button type="button" class="icon-btn" id="btn-edit-name">Имя</button>
+          <button type="button" class="icon-btn" id="btn-open-share">В сторис</button>
+        </div>
       </div>
 
       <div class="character-stage">
+        <div class="user-greeting">Под надзором: <strong id="display-name">Друг</strong></div>
         <div class="avatar">
           <div class="eyes">
             <div class="eye"></div>
@@ -544,7 +602,7 @@
       </div>
 
       <div class="story-card">
-        <div class="badge" style="align-self: center; margin: 0;">СТРОГИЙ ДРУГ • ДЕНЬ</div>
+        <div class="badge" style="align-self: center; margin: 0;">СТРОГИЙ ДРУГ • <span id="story-name">ДРУГ</span></div>
         <div>
           <div class="story-streak" id="story-streak">0</div>
           <div style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">дней без сливов</div>
@@ -578,9 +636,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'strict_friend_mvp_v1';
+    const STORAGE_KEY = 'strict_friend_mvp_v2';
 
     let state = {
+      name: '',
       habits: [],
       streak: 0,
       mood: 'calm',
@@ -595,17 +654,18 @@
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          state = JSON.parse(saved);
-          // Reset daily done status if new day
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
           if (state.lastOpenDate && state.lastOpenDate !== todayStr()) {
             const allDoneYesterday = state.habits.length > 0 && state.habits.every(h => h.done);
+            const n = state.name || 'Друг';
             if (!allDoneYesterday) {
               state.streak = 0;
               state.mood = 'disappointed';
-              state.quote = 'Вчера ты слился. Стрик сгорел. Начинаем с нуля.';
+              state.quote = `${n}, вчера ты слился. Стрик сгорел. Начинаем с нуля.`;
             } else {
               state.mood = 'calm';
-              state.quote = 'Новый день. Продолжаем серию.';
+              state.quote = `Новый день, ${n}. Продолжаем серию.`;
             }
             state.habits.forEach(h => h.done = false);
           }
@@ -633,6 +693,50 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(id).classList.add('active');
     }
+
+    // Name Gate Logic
+    const nameInput = $('user-name-input');
+    const saveNameBtn = $('btn-save-name');
+
+    function syncNameBtn() {
+      saveNameBtn.disabled = nameInput.value.trim().length === 0;
+    }
+
+    nameInput.addEventListener('input', syncNameBtn);
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !saveNameBtn.disabled) {
+        saveNameBtn.click();
+      }
+    });
+
+    saveNameBtn.addEventListener('click', () => {
+      const cleanName = nameInput.value.trim();
+      if (!cleanName) return;
+      const isFirstTime = !state.name;
+      state.name = cleanName;
+      if (isFirstTime) {
+        state.quote = `${cleanName}, окей, запомнил. Выбери привычки и не сливайся.`;
+      } else {
+        state.quote = `Записал, ${cleanName}. Продолжаем.`;
+      }
+      saveState();
+      if (state.habits && state.habits.length > 0) {
+        renderDashboard();
+        showScreen('screen-dashboard');
+      } else {
+        showScreen('screen-onboarding');
+      }
+    });
+
+    function openNameEditor() {
+      nameInput.value = state.name || '';
+      syncNameBtn();
+      showScreen('screen-name');
+      setTimeout(() => nameInput.focus(), 50);
+    }
+
+    $('btn-change-name-onboarding').addEventListener('click', openNameEditor);
+    $('btn-edit-name').addEventListener('click', openNameEditor);
 
     // Onboarding Logic
     const selectedOnboarding = new Set();
@@ -683,10 +787,11 @@
     });
 
     $('btn-start').addEventListener('click', () => {
+      const n = state.name || 'Друг';
       state.habits = Array.from(selectedOnboarding).map(title => ({ title, done: false }));
       state.streak = 0;
       state.mood = 'calm';
-      state.quote = 'Окей, зафиксировал. Сегодня без отмазок.';
+      state.quote = `Окей, ${n}, зафиксировал. Сегодня без отмазок.`;
       saveState();
       renderDashboard();
       showScreen('screen-dashboard');
@@ -694,6 +799,9 @@
 
     // Dashboard Logic
     function renderDashboard() {
+      const n = state.name || 'Друг';
+      $('display-name').textContent = n;
+      $('story-name').textContent = n.toUpperCase();
       $('streak-count').textContent = state.streak;
       $('story-streak').textContent = state.streak;
       document.body.className = `mood-${state.mood}`;
@@ -715,6 +823,7 @@
     }
 
     function toggleHabit(idx) {
+      const n = state.name || 'Друг';
       const h = state.habits[idx];
       h.done = !h.done;
 
@@ -727,35 +836,36 @@
           state.lastCompletedDate = todayStr();
         }
         const proudQuotes = [
-          `Ладно, живи. Стрик спасён — ${state.streak} дн.`,
-          'Ого, реально сделал всё. Начинаю верить, что ты не сольёшься.',
-          'Красиво. Так держать, завтра проверю снова.'
+          `Ладно, ${n}, живи. Стрик спасён — ${state.streak} дн.`,
+          `Ого, ${n} реально сделал всё. Начинаю верить, что ты не сольёшься.`,
+          `Красиво, ${n}. Так держать, завтра проверю снова.`
         ];
         applyMood('proud', proudQuotes[state.streak % proudQuotes.length]);
       } else if (doneCount > 0) {
-        applyMood('calm', `Осталось ещё ${total - doneCount}. Не останавливайся.`);
+        applyMood('calm', `${n}, осталось ещё ${total - doneCount}. Не останавливайся.`);
       } else {
-        applyMood('suspicious', 'Пока ноль галочек. Ты точно собираешься что-то делать?');
+        applyMood('suspicious', `${n}, пока ноль галочек. Ты точно собираешься что-то делать?`);
       }
       renderDashboard();
     }
 
     // Excuse Generator
     function generateVerdict(text) {
+      const n = state.name || 'Друг';
       const t = text.toLowerCase();
       if (t.includes('устал') || t.includes('выгор') || t.includes('работа')) {
-        return { mood: 'suspicious', reply: 'Зато на полтора часа в Инсте силы наверняка нашлись. Ладно, записываю микро-слив.' };
+        return { mood: 'suspicious', reply: `${n}, зато на полтора часа в Инсте силы наверняка нашлись. Записываю микро-слив.` };
       }
       if (t.includes('голов') || t.includes('заболел') || t.includes('температур') || t.includes('болит')) {
-        return { mood: 'calm', reply: 'Окей, здоровье не обсуждается. Лечись, но завтра без поблажек.' };
+        return { mood: 'calm', reply: `Окей, ${n}, здоровье не обсуждается. Лечись, но завтра без поблажек.` };
       }
       if (t.includes('лень') || t.includes('впадлу') || t.includes('не хотел')) {
-        return { mood: 'disappointed', reply: 'Хотя бы честно. Но лень ещё никому стрик не спасла. Поднимайся.' };
+        return { mood: 'disappointed', reply: `Хотя бы честно, ${n}. Но лень ещё никому стрик не спасла. Поднимайся.` };
       }
       if (t.includes('время') || t.includes('не успел') || t.includes('дел')) {
-        return { mood: 'suspicious', reply: 'У всех в сутках 24 часа. Признай, что это просто был не приоритет.' };
+        return { mood: 'suspicious', reply: `${n}, у всех в сутках 24 часа. Признай, что это просто был не приоритет.` };
       }
-      return { mood: 'disappointed', reply: 'Звучит как очень креативная отмазка. Стрик под угрозой — сделай хотя бы одну задачу.' };
+      return { mood: 'disappointed', reply: `${n}, звучит как очень креативная отмазка. Стрик под угрозой — сделай хотя бы одну задачу.` };
     }
 
     $('btn-open-excuse').addEventListener('click', () => {
@@ -776,6 +886,8 @@
 
     // Share & Reset
     $('btn-open-share').addEventListener('click', () => {
+      const n = state.name || 'Друг';
+      $('story-name').textContent = n.toUpperCase();
       $('story-streak').textContent = state.streak;
       $('story-quote').textContent = `«${state.quote}»`;
       showScreen('screen-share');
@@ -784,15 +896,25 @@
       showScreen('screen-dashboard');
     });
     $('btn-reset').addEventListener('click', () => {
-      if (confirm('Точно сбросить все привычки и стрик?')) {
-        localStorage.removeItem(STORAGE_KEY);
-        location.reload();
+      if (confirm('Точно сбросить все привычки и стрик? Имя сохраню.')) {
+        state.habits = [];
+        state.streak = 0;
+        state.mood = 'calm';
+        state.lastCompletedDate = null;
+        state.quote = `${state.name || 'Друг'}, начали с чистого листа. Выбирай привычки.`;
+        saveState();
+        selectedOnboarding.clear();
+        document.querySelectorAll('#preset-chips .chip').forEach(c => c.classList.remove('selected'));
+        updateStartBtn();
+        showScreen('screen-onboarding');
       }
     });
 
     // Init
     loadState();
-    if (state.habits && state.habits.length > 0) {
+    if (!state.name || !state.name.trim()) {
+      showScreen('screen-name');
+    } else if (state.habits && state.habits.length > 0) {
       renderDashboard();
       showScreen('screen-dashboard');
     } else {
