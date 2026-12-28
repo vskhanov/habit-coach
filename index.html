@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Строгий Друг — Трекер привычек</title>
+  <style>
+    :root {
+      --bg-primary: #0f1115;
+      --bg-secondary: #181b22;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.28);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --danger: #ef4444;
+      --success: #10b981;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.6s ease;
+      overflow-x: hidden;
+    }
+
+    body.mood-calm {
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.24);
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f1115 65%);
+    }
+    body.mood-proud {
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      background: radial-gradient(circle at 50% 0%, #064e3b 0%, #0f1115 65%);
+    }
+    body.mood-suspicious {
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      background: radial-gradient(circle at 50% 0%, #451a03 0%, #0f1115 65%);
+    }
+    body.mood-disappointed {
+      --accent: #ef4444;
+      --accent-glow: rgba(239, 68, 68, 0.25);
+      background: radial-gradient(circle at 50% 0%, #450a0a 0%, #0f1115 65%);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.35s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Onboarding */
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    input[type="text"], textarea {
+      flex: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.3s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+      color: var(--text-main);
+    }
+    .btn-add {
+      width: auto;
+      padding: 0 18px;
+      border-radius: 14px;
+    }
+
+    /* Character Face */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .character-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 24px;
+    }
+
+    .avatar {
+      width: 148px;
+      height: 148px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #232732, #12141a);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+      transition: box-shadow 0.5s ease, transform 0.3s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .eyes {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .eye {
+      width: 24px;
+      height: 28px;
+      background: var(--text-main);
+      border-radius: 12px;
+      position: relative;
+      transition: all 0.35s ease;
+      animation: blink 5s infinite;
+    }
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+
+    /* Mood Eye Expressions */
+    .mood-proud .eye {
+      height: 14px;
+      border-radius: 20px 20px 4px 4px;
+      background: #34d399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+    }
+    .mood-suspicious .eye {
+      height: 10px;
+      border-radius: 6px;
+      background: #fbbf24;
+    }
+    .mood-suspicious .eye:first-child {
+      transform: translateY(-2px) rotate(6deg);
+    }
+    .mood-suspicious .eye:last-child {
+      transform: translateY(2px) rotate(-6deg);
+    }
+    .mood-disappointed .eye {
+      height: 8px;
+      border-radius: 4px;
+      background: #f87171;
+      transform: rotate(12deg);
+    }
+    .mood-disappointed .eye:last-child {
+      transform: rotate(-12deg);
+    }
+
+    .mouth {
+      width: 28px;
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.5);
+      transition: all 0.35s ease;
+    }
+    .mood-proud .mouth {
+      width: 34px;
+      height: 12px;
+      background: transparent;
+      border-bottom: 4px solid #34d399;
+      border-radius: 0 0 20px 20px;
+    }
+    .mood-suspicious .mouth {
+      width: 22px;
+      height: 4px;
+      transform: translateX(4px) rotate(-5deg);
+    }
+    .mood-disappointed .mouth {
+      width: 28px;
+      height: 10px;
+      background: transparent;
+      border-top: 4px solid #f87171;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .speech-bubble {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Habits List */
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .habit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .habit-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .habit-item:active {
+      transform: scale(0.98);
+    }
+    .habit-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .habit-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .habit-item.done .habit-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .habit-item.done .check-circle {
+      background: var(--success);
+      border-color: var(--success);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #181b22;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 22px;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .modal p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .modal textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: none;
+      margin-bottom: 14px;
+    }
+
+    /* Story Share Card (9:16 preview) */
+    .story-card {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 540px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      margin: 12px auto 20px;
+      background: radial-gradient(circle at 50% 25%, var(--accent-glow) 0%, #0b0d12 70%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .story-streak {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .story-quote {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      max-width: 90%;
+    }
+    .story-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body class="mood-calm">
+  <div class="app">
+    <!-- SCREEN 1: ONBOARDING -->
+    <section id="screen-onboarding" class="screen active">
+      <div class="badge">MVP • Строгий друг</div>
+      <h1>Выбери, за чем я буду следить</h1>
+      <p class="subtitle">Без ванильных цитат и поглаживаний по головке. Отмечай до 3 привычек или добавь свою.</p>
+
+      <div class="chips" id="preset-chips">
+        <button type="button" class="chip" data-habit="Читать 15 минут">Читать 15 мин</button>
+        <button type="button" class="chip" data-habit="Тренировка / 10k шагов">Спорт / шаги</button>
+        <button type="button" class="chip" data-habit="Без сладкого">Без сладкого</button>
+        <button type="button" class="chip" data-habit="Пить воду">Пить воду</button>
+        <button type="button" class="chip" data-habit="Не залипать в рилсы до сна">Без рилсов на ночь</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="custom-habit-input" placeholder="Или впиши свою привычку..." maxlength="40" />
+        <button type="button" class="btn btn-secondary btn-add" id="btn-add-custom">+</button>
+      </div>
+
+      <div style="margin-top: auto;">
+        <button type="button" class="btn" id="btn-start" disabled>Поехали</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MAIN DASHBOARD -->
+    <section id="screen-dashboard" class="screen">
+      <div class="top-bar">
+        <div class="streak-pill">🔥 <span id="streak-count">0</span> дн. подряд</div>
+        <button type="button" class="icon-btn" id="btn-open-share">В сторис</button>
+      </div>
+
+      <div class="character-stage">
+        <div class="avatar">
+          <div class="eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth"></div>
+        </div>
+        <div class="speech-bubble" id="speech-bubble">
+          Новый день. Не заставляй меня в тебе разочаровываться.
+        </div>
+      </div>
+
+      <div class="section-label">Твои задачи на сегодня</div>
+      <div class="habit-list" id="habit-list"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-open-excuse">Оправдаться (почему не сделал)</button>
+        <button type="button" class="icon-btn" id="btn-reset" style="align-self: center; margin-top: 4px; opacity: 0.65;">Сбросить привычки</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STORY SHARE (9:16) -->
+    <section id="screen-share" class="screen">
+      <div class="top-bar">
+        <button type="button" class="icon-btn" id="btn-back-dashboard">← Назад</button>
+        <div class="badge" style="margin:0;">Сделай скриншот</div>
+      </div>
+
+      <div class="story-card">
+        <div class="badge" style="align-self: center; margin: 0;">СТРОГИЙ ДРУГ • ДЕНЬ</div>
+        <div>
+          <div class="story-streak" id="story-streak">0</div>
+          <div style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">дней без сливов</div>
+        </div>
+        <div class="avatar" style="width: 112px; height: 112px; border-radius: 34px;">
+          <div class="eyes" style="gap: 18px;">
+            <div class="eye" style="width: 18px; height: 22px;"></div>
+            <div class="eye" style="width: 18px; height: 22px;"></div>
+          </div>
+          <div class="mouth" style="width: 22px;"></div>
+        </div>
+        <div class="story-quote" id="story-quote">
+          «Пока держишься. Не расслабляйся.»
+        </div>
+        <div class="story-footer">Трекер, который не гладит по головке</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: EXCUSE -->
+  <div class="modal-backdrop" id="excuse-modal">
+    <div class="modal">
+      <h2>Ну давай, удиви меня</h2>
+      <p>Напиши честно, почему сегодня не вышло. Я вынесу вердикт.</p>
+      <textarea id="excuse-input" placeholder="Например: устал после работы, болела голова, залип в инсту..."></textarea>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn btn-secondary" id="btn-close-excuse" style="width: 40%;">Отмена</button>
+        <button type="button" class="btn" id="btn-submit-excuse" style="width: 60%;">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'strict_friend_mvp_v1';
+
+    let state = {
+      habits: [],
+      streak: 0,
+      mood: 'calm',
+      quote: 'Новый день. Задачи перед тобой, не сливайся.',
+      lastCompletedDate: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = JSON.parse(saved);
+          // Reset daily done status if new day
+          if (state.lastOpenDate && state.lastOpenDate !== todayStr()) {
+            const allDoneYesterday = state.habits.length > 0 && state.habits.every(h => h.done);
+            if (!allDoneYesterday) {
+              state.streak = 0;
+              state.mood = 'disappointed';
+              state.quote = 'Вчера ты слился. Стрик сгорел. Начинаем с нуля.';
+            } else {
+              state.mood = 'calm';
+              state.quote = 'Новый день. Продолжаем серию.';
+            }
+            state.habits.forEach(h => h.done = false);
+          }
+          state.lastOpenDate = todayStr();
+          saveState();
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      state.lastOpenDate = todayStr();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyMood(mood, quote) {
+      state.mood = mood;
+      if (quote) state.quote = quote;
+      document.body.className = `mood-${mood}`;
+      $('speech-bubble').textContent = state.quote;
+      $('story-quote').textContent = `«${state.quote}»`;
+      saveState();
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+    }
+
+    // Onboarding Logic
+    const selectedOnboarding = new Set();
+
+    function updateStartBtn() {
+      $('btn-start').disabled = selectedOnboarding.size === 0;
+    }
+
+    document.querySelectorAll('#preset-chips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const h = chip.dataset.habit;
+        if (selectedOnboarding.has(h)) {
+          selectedOnboarding.delete(h);
+          chip.classList.remove('selected');
+        } else {
+          if (selectedOnboarding.size >= 3) {
+            alert('Для старта хватит 3 привычек, чтобы не выгореть.');
+            return;
+          }
+          selectedOnboarding.add(h);
+          chip.classList.add('selected');
+        }
+        updateStartBtn();
+      });
+    });
+
+    $('btn-add-custom').addEventListener('click', () => {
+      const val = $('custom-habit-input').value.trim();
+      if (!val) return;
+      if (selectedOnboarding.size >= 3) {
+        alert('Для старта хватит 3 привычек.');
+        return;
+      }
+      selectedOnboarding.add(val);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip selected';
+      chip.textContent = val;
+      chip.dataset.habit = val;
+      chip.addEventListener('click', () => {
+        selectedOnboarding.delete(val);
+        chip.remove();
+        updateStartBtn();
+      });
+      $('preset-chips').appendChild(chip);
+      $('custom-habit-input').value = '';
+      updateStartBtn();
+    });
+
+    $('btn-start').addEventListener('click', () => {
+      state.habits = Array.from(selectedOnboarding).map(title => ({ title, done: false }));
+      state.streak = 0;
+      state.mood = 'calm';
+      state.quote = 'Окей, зафиксировал. Сегодня без отмазок.';
+      saveState();
+      renderDashboard();
+      showScreen('screen-dashboard');
+    });
+
+    // Dashboard Logic
+    function renderDashboard() {
+      $('streak-count').textContent = state.streak;
+      $('story-streak').textContent = state.streak;
+      document.body.className = `mood-${state.mood}`;
+      $('speech-bubble').textContent = state.quote;
+      $('story-quote').textContent = `«${state.quote}»`;
+
+      const list = $('habit-list');
+      list.innerHTML = '';
+      state.habits.forEach((habit, idx) => {
+        const el = document.createElement('div');
+        el.className = `habit-item ${habit.done ? 'done' : ''}`;
+        el.innerHTML = `
+          <span class="habit-title">${habit.title}</span>
+          <div class="check-circle">${habit.done ? '✓' : ''}</div>
+        `;
+        el.addEventListener('click', () => toggleHabit(idx));
+        list.appendChild(el);
+      });
+    }
+
+    function toggleHabit(idx) {
+      const h = state.habits[idx];
+      h.done = !h.done;
+
+      const doneCount = state.habits.filter(x => x.done).length;
+      const total = state.habits.length;
+
+      if (doneCount === total && total > 0) {
+        if (state.lastCompletedDate !== todayStr()) {
+          state.streak += 1;
+          state.lastCompletedDate = todayStr();
+        }
+        const proudQuotes = [
+          `Ладно, живи. Стрик спасён — ${state.streak} дн.`,
+          'Ого, реально сделал всё. Начинаю верить, что ты не сольёшься.',
+          'Красиво. Так держать, завтра проверю снова.'
+        ];
+        applyMood('proud', proudQuotes[state.streak % proudQuotes.length]);
+      } else if (doneCount > 0) {
+        applyMood('calm', `Осталось ещё ${total - doneCount}. Не останавливайся.`);
+      } else {
+        applyMood('suspicious', 'Пока ноль галочек. Ты точно собираешься что-то делать?');
+      }
+      renderDashboard();
+    }
+
+    // Excuse Generator
+    function generateVerdict(text) {
+      const t = text.toLowerCase();
+      if (t.includes('устал') || t.includes('выгор') || t.includes('работа')) {
+        return { mood: 'suspicious', reply: 'Зато на полтора часа в Инсте силы наверняка нашлись. Ладно, записываю микро-слив.' };
+      }
+      if (t.includes('голов') || t.includes('заболел') || t.includes('температур') || t.includes('болит')) {
+        return { mood: 'calm', reply: 'Окей, здоровье не обсуждается. Лечись, но завтра без поблажек.' };
+      }
+      if (t.includes('лень') || t.includes('впадлу') || t.includes('не хотел')) {
+        return { mood: 'disappointed', reply: 'Хотя бы честно. Но лень ещё никому стрик не спасла. Поднимайся.' };
+      }
+      if (t.includes('время') || t.includes('не успел') || t.includes('дел')) {
+        return { mood: 'suspicious', reply: 'У всех в сутках 24 часа. Признай, что это просто был не приоритет.' };
+      }
+      return { mood: 'disappointed', reply: 'Звучит как очень креативная отмазка. Стрик под угрозой — сделай хотя бы одну задачу.' };
+    }
+
+    $('btn-open-excuse').addEventListener('click', () => {
+      $('excuse-modal').classList.add('open');
+      $('excuse-input').focus();
+    });
+    $('btn-close-excuse').addEventListener('click', () => {
+      $('excuse-modal').classList.remove('open');
+    });
+    $('btn-submit-excuse').addEventListener('click', () => {
+      const text = $('excuse-input').value.trim();
+      if (!text) return;
+      const verdict = generateVerdict(text);
+      applyMood(verdict.mood, verdict.reply);
+      $('excuse-input').value = '';
+      $('excuse-modal').classList.remove('open');
+    });
+
+    // Share & Reset
+    $('btn-open-share').addEventListener('click', () => {
+      $('story-streak').textContent = state.streak;
+      $('story-quote').textContent = `«${state.quote}»`;
+      showScreen('screen-share');
+    });
+    $('btn-back-dashboard').addEventListener('click', () => {
+      showScreen('screen-dashboard');
+    });
+    $('btn-reset').addEventListener('click', () => {
+      if (confirm('Точно сбросить все привычки и стрик?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    });
+
+    // Init
+    loadState();
+    if (state.habits && state.habits.length > 0) {
+      renderDashboard();
+      showScreen('screen-dashboard');
+    } else {
+      showScreen('screen-onboarding');
+    }
+  </script>
+</body>
+</html>
