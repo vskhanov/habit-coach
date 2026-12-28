@@ -61,7 +61,7 @@
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
-      padding: 24px 20px 40px;
+      padding: 20px 18px 88px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -71,18 +71,15 @@
       display: none;
       flex-direction: column;
       flex: 1;
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.3s ease;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Onboarding & Name Gate */
     .badge {
       display: inline-block;
       align-self: flex-start;
@@ -92,166 +89,137 @@
       border: 1px solid var(--card-border);
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 18px;
-      letter-spacing: 0.3px;
+      margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: 28px;
-      line-height: 1.2;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    h1 { font-size: 26px; line-height: 1.2; font-weight: 700; margin-bottom: 10px; }
+    h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { color: var(--text-muted); font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-
-    .name-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 24px 0 12px;
-    }
-
-    .name-input-wrap {
-      width: 100%;
-      margin: 18px 0 20px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .chip {
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .chip.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 4px 16px var(--accent-glow);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    input[type="text"], textarea {
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
       width: 100%;
       background: var(--bg-secondary);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       color: var(--text-main);
       font-size: 15px;
       outline: none;
       transition: border-color 0.2s;
     }
-    .input-row input[type="text"] {
-      flex: 1;
-    }
-    input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
       width: 100%;
-      padding: 16px;
+      padding: 14px 16px;
       border-radius: 16px;
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 24px var(--accent-glow);
+      box-shadow: 0 8px 22px var(--accent-glow);
       transition: transform 0.15s ease, opacity 0.2s ease, background 0.3s ease;
     }
-    .btn:active {
-      transform: scale(0.97);
-    }
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
       box-shadow: none;
       color: var(--text-main);
     }
-    .btn-add {
-      width: auto;
-      padding: 0 18px;
-      border-radius: 14px;
+    .btn-tg {
+      background: #229ed9;
+      box-shadow: 0 8px 22px rgba(34, 158, 217, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 12px; width: auto; }
+    .btn-add { width: auto; padding: 0 18px; border-radius: 14px; }
 
-    /* Character Face */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .top-bar-right {
-      display: flex;
-      gap: 8px;
-    }
-    .streak-pill {
-      display: flex;
-      align-items: center;
+    /* Auth Tabs */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--card-border);
-      font-weight: 700;
-      font-size: 14px;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 12px;
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 6px;
+      border-radius: 10px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
+    }
+    .auth-tab.active {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
 
-    .character-stage {
+    .auth-panel { display: none; flex-direction: column; gap: 12px; }
+    .auth-panel.active { display: flex; }
+
+    .note-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.45;
+    }
+
+    /* Characters */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .char-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 0 24px;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-
-    .user-greeting {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    .char-card.selected {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.12);
+      box-shadow: 0 0 20px var(--accent-glow);
     }
+    .char-name { font-size: 13px; font-weight: 700; }
+    .char-role { font-size: 11px; color: var(--text-muted); }
 
+    /* Animated Avatar */
+    .avatar-wrap {
+      perspective: 400px;
+      display: flex;
+      justify-content: center;
+    }
     .avatar {
-      width: 148px;
-      height: 148px;
-      border-radius: 44px;
+      width: 140px;
+      height: 140px;
+      border-radius: 42px;
       background: linear-gradient(145deg, #232732, #12141a);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-glow);
@@ -259,415 +227,523 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       position: relative;
-      transition: box-shadow 0.5s ease, transform 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.2s ease;
       animation: float 4s ease-in-out infinite;
     }
+    .avatar.mini {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      animation: none;
+    }
+    .avatar.char-strict { border-color: rgba(248, 113, 113, 0.35); }
+    .avatar.char-zen { border-color: rgba(52, 211, 153, 0.35); }
+    .avatar.char-bro { border-color: rgba(251, 191, 36, 0.35); }
 
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
-
-    .eyes {
-      display: flex;
-      gap: 24px;
-      align-items: center;
+    .avatar.nodding {
+      animation: nod 0.55s ease !important;
     }
+    @keyframes nod {
+      0% { transform: translateY(0) rotateX(0deg); }
+      25% { transform: translateY(8px) rotateX(20deg); }
+      55% { transform: translateY(-4px) rotateX(-8deg); }
+      80% { transform: translateY(4px) rotateX(10deg); }
+      100% { transform: translateY(0) rotateX(0deg); }
+    }
+
+    .eyes { display: flex; gap: 22px; align-items: center; }
+    .avatar.mini .eyes { gap: 10px; }
     .eye {
-      width: 24px;
-      height: 28px;
+      width: 22px;
+      height: 26px;
       background: var(--text-main);
-      border-radius: 12px;
-      position: relative;
-      transition: all 0.35s ease;
-      animation: blink 5s infinite;
+      border-radius: 11px;
+      transition: all 0.25s ease;
+      animation: blink 4.8s infinite;
     }
+    .avatar.mini .eye { width: 9px; height: 11px; border-radius: 5px; }
     @keyframes blink {
-      0%, 94%, 100% { transform: scaleY(1); }
-      97% { transform: scaleY(0.1); }
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .eye.wink {
+      transform: scaleY(0.12) !important;
+      animation: none !important;
     }
 
-    /* Mood Eye Expressions */
-    .mood-proud .eye {
-      height: 14px;
-      border-radius: 20px 20px 4px 4px;
-      background: #34d399;
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
-    }
-    .mood-suspicious .eye {
-      height: 10px;
-      border-radius: 6px;
-      background: #fbbf24;
-    }
-    .mood-suspicious .eye:first-child {
-      transform: translateY(-2px) rotate(6deg);
-    }
-    .mood-suspicious .eye:last-child {
-      transform: translateY(2px) rotate(-6deg);
-    }
-    .mood-disappointed .eye {
-      height: 8px;
-      border-radius: 4px;
-      background: #f87171;
-      transform: rotate(12deg);
-    }
-    .mood-disappointed .eye:last-child {
-      transform: rotate(-12deg);
-    }
+    /* Character color tints */
+    .avatar.char-strict .eye { background: #fca5a5; }
+    .avatar.char-zen .eye { background: #6ee7b7; border-radius: 14px; }
+    .avatar.char-bro .eye { background: #fde68a; }
+
+    /* Mood expressions */
+    .mood-proud .avatar .eye { height: 14px; border-radius: 20px 20px 4px 4px; background: #34d399; }
+    .mood-suspicious .avatar .eye { height: 10px; border-radius: 6px; background: #fbbf24; }
+    .mood-suspicious .avatar .eye:first-child { transform: translateY(-2px) rotate(6deg); }
+    .mood-suspicious .avatar .eye:last-child { transform: translateY(2px) rotate(-6deg); }
+    .mood-disappointed .avatar .eye { height: 8px; border-radius: 4px; background: #f87171; }
+    .mood-disappointed .avatar .eye:first-child { transform: rotate(12deg); }
+    .mood-disappointed .avatar .eye:last-child { transform: rotate(-12deg); }
 
     .mouth {
-      width: 28px;
-      height: 6px;
+      width: 26px;
+      height: 5px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.5);
-      transition: all 0.35s ease;
+      background: rgba(255,255,255,0.55);
+      transition: all 0.3s ease;
     }
-    .mood-proud .mouth {
-      width: 34px;
-      height: 12px;
-      background: transparent;
-      border-bottom: 4px solid #34d399;
-      border-radius: 0 0 20px 20px;
+    .avatar.mini .mouth { width: 12px; height: 3px; }
+    .mood-proud .avatar .mouth {
+      width: 32px; height: 11px; background: transparent;
+      border-bottom: 4px solid #34d399; border-radius: 0 0 18px 18px;
     }
-    .mood-suspicious .mouth {
-      width: 22px;
-      height: 4px;
-      transform: translateX(4px) rotate(-5deg);
+    .mood-suspicious .avatar .mouth { width: 20px; height: 4px; transform: translateX(3px) rotate(-5deg); }
+    .mood-disappointed .avatar .mouth {
+      width: 26px; height: 9px; background: transparent;
+      border-top: 4px solid #f87171; border-radius: 18px 18px 0 0;
     }
-    .mood-disappointed .mouth {
-      width: 28px;
-      height: 10px;
-      background: transparent;
-      border-top: 4px solid #f87171;
-      border-radius: 20px 20px 0 0;
+
+    .char-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
     }
 
     .speech-bubble {
-      margin-top: 20px;
-      background: rgba(255, 255, 255, 0.06);
+      margin-top: 14px;
+      background: rgba(255,255,255,0.06);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       text-align: center;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.45;
-      min-height: 62px;
+      min-height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
     }
 
-    /* Habits List */
-    .section-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .habit-list {
+    /* Top bar & Pills */
+    .top-bar {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .streak-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--card-border);
+      font-weight: 700; font-size: 13px;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      cursor: pointer;
     }
 
+    /* Habits */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      color: var(--text-main); font-size: 13px; cursor: pointer;
+    }
+    .chip.selected { background: var(--accent); border-color: var(--accent); }
+
+    .input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .input-row input { flex: 1; }
+
+    .section-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); margin: 14px 0 10px; font-weight: 700;
+    }
+    .habit-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
     .habit-item {
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 14px; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .habit-item.done { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); }
+    .habit-title { font-size: 14px; font-weight: 500; flex: 1; }
+    .habit-item.done .habit-title { text-decoration: line-through; color: var(--text-muted); }
+    .check-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 13px;
+    }
+    .habit-item.done .check-circle { background: var(--success); border-color: var(--success); color: #064e3b; font-weight: 700; }
+
+    /* Profile Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
       background: var(--bg-secondary);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
+    }
+    .stat-val { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .profile-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .habit-item:active {
-      transform: scale(0.98);
-    }
-    .habit-item.done {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.08);
-    }
-    .habit-title {
-      font-size: 15px;
-      font-weight: 500;
-    }
-    .habit-item.done .habit-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-    .check-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      transition: all 0.2s ease;
-    }
-    .habit-item.done .check-circle {
-      background: var(--success);
-      border-color: var(--success);
-      color: #064e3b;
-      font-weight: 700;
+      margin-bottom: 14px;
     }
 
-    .actions {
-      margin-top: auto;
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 10px 12px 16px;
+      z-index: 50;
+    }
+    .bottom-nav.visible { display: grid; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 12px;
     }
+    .nav-btn.active { color: var(--text-main); background: rgba(255,255,255,0.06); }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(6px); display: none; align-items: flex-end;
+      justify-content: center; z-index: 100; padding: 16px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #181b22;
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 22px;
-      animation: slideUp 0.25s ease;
+      width: 100%; max-width: 440px; background: #181b22;
+      border: 1px solid var(--card-border); border-radius: 24px; padding: 20px;
     }
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .modal h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-    .modal p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-    .modal textarea {
-      width: 100%;
-      min-height: 90px;
-      resize: none;
-      margin-bottom: 14px;
-    }
+    .modal textarea { min-height: 84px; resize: none; margin: 12px 0; }
 
-    /* Story Share Card (9:16 preview) */
+    /* Story Share */
     .story-card {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 540px;
-      border-radius: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      margin: 12px auto 20px;
+      width: 100%; aspect-ratio: 9/16; max-height: 500px;
+      border-radius: 26px; border: 1px solid rgba(255,255,255,0.14);
+      padding: 28px 20px; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; text-align: center;
+      margin: 8px auto 16px;
       background: radial-gradient(circle at 50% 25%, var(--accent-glow) 0%, #0b0d12 70%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .story-streak {
-      font-size: 64px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -2px;
-    }
-    .story-quote {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.4;
-      max-width: 90%;
-    }
-    .story-footer {
-      font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-    }
+    .story-streak { font-size: 60px; font-weight: 800; line-height: 1; }
   </style>
 </head>
 <body class="mood-calm">
   <div class="app">
-    <!-- SCREEN 0: NAME GATE -->
-    <section id="screen-name" class="screen active">
-      <div class="badge">Шаг 1 из 2 • Знакомство</div>
-      <div class="name-hero">
-        <div class="avatar" style="width: 116px; height: 116px; border-radius: 36px; margin-bottom: 20px;">
-          <div class="eyes" style="gap: 18px;">
-            <div class="eye" style="width: 19px; height: 23px;"></div>
-            <div class="eye" style="width: 19px; height: 23px;"></div>
-          </div>
-          <div class="mouth" style="width: 24px;"></div>
+
+    <!-- SCREEN 0: AUTH (Telegram / Email / Phone) -->
+    <section id="screen-auth" class="screen active">
+      <div class="badge">Шаг 1 • Вход / Регистрация</div>
+      <h1>Войди, чтобы сохранить прогресс</h1>
+      <p class="subtitle">Выбери удобный способ. В демо-режиме код подтверждения приходит прямо на экран.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth="tg">Telegram</button>
+        <button type="button" class="auth-tab" data-auth="email">Почта</button>
+        <button type="button" class="auth-tab" data-auth="phone">Телефон</button>
+      </div>
+
+      <div id="auth-panel-tg" class="auth-panel active">
+        <input type="text" id="auth-tg-username" placeholder="@username в Telegram" />
+        <button type="button" class="btn btn-tg" id="btn-auth-tg">Войти через Telegram</button>
+        <div class="note-box">Для настоящего входа через Telegram Login Widget на сервере понадобится бот и backend-проверка подписи.</div>
+      </div>
+
+      <div id="auth-panel-email" class="auth-panel">
+        <input type="email" id="auth-email-input" placeholder="you@example.com" />
+        <div id="email-code-wrap" style="display:none; flex-direction:column; gap:10px;">
+          <input type="text" id="auth-email-code" placeholder="Код из 4 цифр" maxlength="4" />
         </div>
-        <h1>Как тебя зовут?</h1>
-        <p class="subtitle" style="margin-bottom: 8px;">Запишу в дело. Так мне будет проще обращаться к тебе, когда ты сольёшься.</p>
+        <button type="button" class="btn" id="btn-auth-email">Получить код</button>
       </div>
 
-      <div class="name-input-wrap">
-        <input type="text" id="user-name-input" placeholder="Например, Артём" maxlength="24" autocomplete="given-name" />
+      <div id="auth-panel-phone" class="auth-panel">
+        <input type="tel" id="auth-phone-input" placeholder="+7 999 000-00-00" />
+        <div id="phone-code-wrap" style="display:none; flex-direction:column; gap:10px;">
+          <input type="text" id="auth-phone-code" placeholder="Код из SMS (4 цифры)" maxlength="4" />
+        </div>
+        <button type="button" class="btn" id="btn-auth-phone">Отправить SMS-код</button>
       </div>
 
-      <div style="margin-top: auto;">
-        <button type="button" class="btn" id="btn-save-name" disabled>Продолжить</button>
-      </div>
+      <div id="demo-code-hint" class="note-box" style="display:none; margin-top:12px; border-color: rgba(16,185,129,0.45); color: #6ee7b7;"></div>
     </section>
 
-    <!-- SCREEN 1: ONBOARDING -->
-    <section id="screen-onboarding" class="screen">
-      <div class="top-bar">
-        <div class="badge" style="margin:0;">Шаг 2 из 2 • Привычки</div>
-        <button type="button" class="icon-btn" id="btn-change-name-onboarding">Сменить имя</button>
-      </div>
-      <h1 style="margin-top: 12px;">Выбери, за чем я буду следить</h1>
-      <p class="subtitle">Без ванильных цитат и поглаживаний по головке. Отмечай до 3 привычек или добавь свою.</p>
+    <!-- SCREEN 1: NAME + CHARACTER PICKER -->
+    <section id="screen-setup" class="screen">
+      <div class="badge">Шаг 2 • Знакомство</div>
+      <h1>Как тебя зовут и кто следит?</h1>
+      <p class="subtitle">Выбери одного из 3 ИИ-персонажей. Нажми на аватар, чтобы он моргнул, кивнул или подмигнул.</p>
 
+      <input type="text" id="setup-name" placeholder="Твоё имя" maxlength="24" style="margin-bottom: 16px;" />
+
+      <div class="char-grid" id="setup-char-grid"></div>
+
+      <div class="section-label" style="margin-top:4px;">Выбери до 3 привычек</div>
       <div class="chips" id="preset-chips">
         <button type="button" class="chip" data-habit="Читать 15 минут">Читать 15 мин</button>
         <button type="button" class="chip" data-habit="Тренировка / 10k шагов">Спорт / шаги</button>
         <button type="button" class="chip" data-habit="Без сладкого">Без сладкого</button>
         <button type="button" class="chip" data-habit="Пить воду">Пить воду</button>
-        <button type="button" class="chip" data-habit="Не залипать в рилсы до сна">Без рилсов на ночь</button>
+        <button type="button" class="chip" data-habit="Без рилсов до сна">Без рилсов до сна</button>
       </div>
 
       <div class="input-row">
-        <input type="text" id="custom-habit-input" placeholder="Или впиши свою привычку..." maxlength="40" />
+        <input type="text" id="custom-habit-input" placeholder="Своя привычка..." maxlength="40" />
         <button type="button" class="btn btn-secondary btn-add" id="btn-add-custom">+</button>
       </div>
 
-      <div style="margin-top: auto;">
-        <button type="button" class="btn" id="btn-start" disabled>Поехали</button>
-      </div>
+      <button type="button" class="btn" id="btn-finish-setup" style="margin-top:auto;">Начать</button>
     </section>
 
-    <!-- SCREEN 2: MAIN DASHBOARD -->
+    <!-- SCREEN 2: DASHBOARD -->
     <section id="screen-dashboard" class="screen">
       <div class="top-bar">
-        <div class="streak-pill">🔥 <span id="streak-count">0</span> дн. подряд</div>
-        <div class="top-bar-right">
-          <button type="button" class="icon-btn" id="btn-edit-name">Имя</button>
-          <button type="button" class="icon-btn" id="btn-open-share">В сторис</button>
-        </div>
+        <div class="streak-pill">🔥 <span id="streak-count">0</span> дн.</div>
+        <button type="button" class="icon-btn" id="btn-open-share">В сторис</button>
       </div>
 
-      <div class="character-stage">
-        <div class="user-greeting">Под надзором: <strong id="display-name">Друг</strong></div>
-        <div class="avatar">
+      <div style="text-align:center; font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        <span id="dash-char-name">Строгий друг</span> следит за: <strong id="display-name">Друг</strong>
+      </div>
+
+      <div class="avatar-wrap">
+        <div class="avatar char-strict" id="main-avatar" title="Нажми для реакции">
           <div class="eyes">
-            <div class="eye"></div>
-            <div class="eye"></div>
+            <div class="eye" id="main-eye-l"></div>
+            <div class="eye" id="main-eye-r"></div>
           </div>
           <div class="mouth"></div>
         </div>
-        <div class="speech-bubble" id="speech-bubble">
-          Новый день. Не заставляй меня в тебе разочаровываться.
+      </div>
+
+      <div class="char-controls">
+        <button type="button" class="icon-btn" id="btn-anim-blink">Моргнуть</button>
+        <button type="button" class="icon-btn" id="btn-anim-nod">Кивнуть</button>
+        <button type="button" class="icon-btn" id="btn-anim-wink">Подмигнуть</button>
+      </div>
+
+      <div class="speech-bubble" id="speech-bubble">Новый день. Погнали без отмазок.</div>
+
+      <div class="section-label">Твои привычки на сегодня</div>
+      <div class="habit-list" id="habit-list"></div>
+
+      <button type="button" class="btn btn-secondary" id="btn-open-excuse">Оправдаться (почему не сделал)</button>
+    </section>
+
+    <!-- SCREEN 3: CHARACTERS -->
+    <section id="screen-characters" class="screen">
+      <div class="badge">ИИ-персонажи</div>
+      <h1>Выбери своего наставника</h1>
+      <p class="subtitle">У каждого свой характер и реакции. Смена персонажа применяется мгновенно.</p>
+
+      <div id="characters-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </section>
+
+    <!-- SCREEN 4: PROFILE / PERSONAL ACCOUNT -->
+    <section id="screen-profile" class="screen">
+      <div class="badge">Личный кабинет</div>
+      <div class="profile-card">
+        <div>
+          <div style="font-size:18px; font-weight:700;" id="profile-name">Пользователь</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="profile-auth-info">Telegram</div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-logout">Выйти</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-streak">0</div>
+          <div class="stat-lbl">Текущий стрик (дн.)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-best">0</div>
+          <div class="stat-lbl">Лучший стрик</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-total-done">0</div>
+          <div class="stat-lbl">Всего выполнено</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-today-pct">0%</div>
+          <div class="stat-lbl">Успех сегодня</div>
         </div>
       </div>
 
-      <div class="section-label">Твои задачи на сегодня</div>
-      <div class="habit-list" id="habit-list"></div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-secondary" id="btn-open-excuse">Оправдаться (почему не сделал)</button>
-        <button type="button" class="icon-btn" id="btn-reset" style="align-self: center; margin-top: 4px; opacity: 0.65;">Сбросить привычки</button>
+      <div class="section-label">Управление привычками</div>
+      <div class="input-row">
+        <input type="text" id="profile-new-habit" placeholder="Добавить новую привычку..." maxlength="40" />
+        <button type="button" class="btn btn-secondary btn-add" id="btn-profile-add-habit">+</button>
       </div>
+      <div class="habit-list" id="profile-habit-list"></div>
     </section>
 
-    <!-- SCREEN 3: STORY SHARE (9:16) -->
+    <!-- SCREEN 5: SHARE (9:16) -->
     <section id="screen-share" class="screen">
       <div class="top-bar">
         <button type="button" class="icon-btn" id="btn-back-dashboard">← Назад</button>
         <div class="badge" style="margin:0;">Сделай скриншот</div>
       </div>
-
       <div class="story-card">
-        <div class="badge" style="align-self: center; margin: 0;">СТРОГИЙ ДРУГ • <span id="story-name">ДРУГ</span></div>
+        <div class="badge" style="align-self:center; margin:0;" id="story-badge">СТРОГИЙ ДРУГ</div>
         <div>
           <div class="story-streak" id="story-streak">0</div>
-          <div style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">дней без сливов</div>
+          <div style="color:var(--text-muted); font-size:14px; margin-top:6px;">дней без сливов</div>
         </div>
-        <div class="avatar" style="width: 112px; height: 112px; border-radius: 34px;">
-          <div class="eyes" style="gap: 18px;">
-            <div class="eye" style="width: 18px; height: 22px;"></div>
-            <div class="eye" style="width: 18px; height: 22px;"></div>
+        <div class="avatar" id="story-avatar" style="width:108px; height:108px; border-radius:32px;">
+          <div class="eyes" style="gap:16px;">
+            <div class="eye" style="width:18px; height:22px;"></div>
+            <div class="eye" style="width:18px; height:22px;"></div>
           </div>
-          <div class="mouth" style="width: 22px;"></div>
+          <div class="mouth" style="width:22px;"></div>
         </div>
-        <div class="story-quote" id="story-quote">
-          «Пока держишься. Не расслабляйся.»
-        </div>
-        <div class="story-footer">Трекер, который не гладит по головке</div>
+        <div style="font-size:17px; font-weight:600; line-height:1.4;" id="story-quote">«Держишься.»</div>
+        <div style="font-size:12px; color:var(--text-muted);">Трекер привычек с живым ИИ</div>
       </div>
     </section>
+
   </div>
 
-  <!-- MODAL: EXCUSE -->
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button type="button" class="nav-btn active" data-nav="screen-dashboard"><span>🎯</span><span>Сегодня</span></button>
+    <button type="button" class="nav-btn" data-nav="screen-characters"><span>🤖</span><span>Персонажи</span></button>
+    <button type="button" class="nav-btn" data-nav="screen-profile"><span>👤</span><span>Кабинет</span></button>
+  </nav>
+
+  <!-- EXCUSE MODAL -->
   <div class="modal-backdrop" id="excuse-modal">
     <div class="modal">
       <h2>Ну давай, удиви меня</h2>
-      <p>Напиши честно, почему сегодня не вышло. Я вынесу вердикт.</p>
-      <textarea id="excuse-input" placeholder="Например: устал после работы, болела голова, залип в инсту..."></textarea>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn btn-secondary" id="btn-close-excuse" style="width: 40%;">Отмена</button>
-        <button type="button" class="btn" id="btn-submit-excuse" style="width: 60%;">Отправить</button>
+      <p style="font-size:13px; color:var(--text-muted);">Напиши, почему не вышло — персонаж вынесет вердикт.</p>
+      <textarea id="excuse-input" placeholder="Устал, заболела голова, не было времени..."></textarea>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn btn-secondary" id="btn-close-excuse" style="width:40%;">Отмена</button>
+        <button type="button" class="btn" id="btn-submit-excuse" style="width:60%;">Отправить</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'strict_friend_mvp_v2';
+    const STORAGE_KEY = 'strict_friend_mvp_v3';
 
-    let state = {
-      name: '',
-      habits: [],
-      streak: 0,
-      mood: 'calm',
-      quote: 'Новый день. Задачи перед тобой, не сливайся.',
-      lastCompletedDate: null
+    const CHARACTERS = {
+      strict: {
+        id: 'strict',
+        name: 'Рекс',
+        role: 'Строгий коуч',
+        cssClass: 'char-strict',
+        desc: 'Без соплей и поблажек. Сразу видит отмазки.',
+        greet: (n) => `${n}, зафиксировал. Сегодня без отмазок.`,
+        proud: (n, s) => `Ладно, ${n}, живи. Стрик спасён — ${s} дн.`,
+        progress: (n, left) => `${n}, осталось ещё ${left}. Не тормози.`,
+        zero: (n) => `${n}, пока ноль. Ты вообще собираешься начинать?`,
+        excuse: (n) => `${n}, звучит как отмазка. Сделай хотя бы одну задачу.`
+      },
+      zen: {
+        id: 'zen',
+        name: 'Мира',
+        role: 'Спокойный ментор',
+        cssClass: 'char-zen',
+        desc: 'Мягкая дисциплина, без давления и токсичности.',
+        greet: (n) => `${n}, спокойный старт. Сделаем шаг за шагом.`,
+        proud: (n, s) => `Отлично, ${n}. Твой ритм уже ${s} дн. подряд.`,
+        progress: (n, left) => `Хорошее начало, ${n}. Осталось всего ${left}.`,
+        zero: (n) => `${n}, начни с самого простого шага на 5 минут.`,
+        excuse: (n) => `Понимаю, ${n}. Отдохни и вернись к плану, когда будешь готов.`
+      },
+      bro: {
+        id: 'bro',
+        name: 'Бро',
+        role: 'Ироничный друг',
+        cssClass: 'char-bro',
+        desc: 'Подкалывает по-дружески и держит на позитиве.',
+        greet: (n) => `О, ${n}! Ну что, проверим, кто кого — ты или диван.`,
+        proud: (n, s) => `Красава, ${n}! Уже ${s} дн. в ударе, так держать!`,
+        progress: (n, left) => `Ещё чуть-чуть, ${n} — добить ${left} и можно чиллить.`,
+        zero: (n) => `Эй, ${n}, галочки сами себя не поставят 😉`,
+        excuse: (n) => `Классика, ${n}! Ладно, подмигну и дам ещё один шанс сегодня.`
+      }
     };
 
+    let state = {
+      auth: null, // { method: 'tg'|'email'|'phone', label: '...' }
+      name: '',
+      characterId: 'strict',
+      habits: [],
+      streak: 0,
+      bestStreak: 0,
+      totalCompleted: 0,
+      mood: 'calm',
+      quote: 'Новый день. Погнали.',
+      lastCompletedDate: null,
+      lastOpenDate: null
+    };
+
+    let pendingCode = null;
     const $ = (id) => document.getElementById(id);
     const todayStr = () => new Date().toISOString().slice(0, 10);
+    const getChar = () => CHARACTERS[state.characterId] || CHARACTERS.strict;
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
           if (state.lastOpenDate && state.lastOpenDate !== todayStr()) {
-            const allDoneYesterday = state.habits.length > 0 && state.habits.every(h => h.done);
-            const n = state.name || 'Друг';
-            if (!allDoneYesterday) {
-              state.streak = 0;
-              state.mood = 'disappointed';
-              state.quote = `${n}, вчера ты слился. Стрик сгорел. Начинаем с нуля.`;
-            } else {
-              state.mood = 'calm';
-              state.quote = `Новый день, ${n}. Продолжаем серию.`;
-            }
+            const allDone = state.habits.length > 0 && state.habits.every(h => h.done);
+            if (!allDone) state.streak = 0;
             state.habits.forEach(h => h.done = false);
+            state.mood = 'calm';
+            state.quote = getChar().greet(state.name || 'Друг');
           }
           state.lastOpenDate = todayStr();
           saveState();
@@ -680,6 +756,15 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function showScreen(id, showNav = true) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+      $('bottom-nav').classList.toggle('visible', showNav);
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.nav === id);
+      });
+    }
+
     function applyMood(mood, quote) {
       state.mood = mood;
       if (quote) state.quote = quote;
@@ -689,143 +774,245 @@
       saveState();
     }
 
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      $(id).classList.add('active');
+    // Character Animations (blink / nod / wink)
+    function triggerBlink() {
+      const l = $('main-eye-l'), r = $('main-eye-r');
+      l.classList.add('wink'); r.classList.add('wink');
+      setTimeout(() => { l.classList.remove('wink'); r.classList.remove('wink'); }, 220);
+    }
+    function triggerNod() {
+      const av = $('main-avatar');
+      av.classList.remove('nodding');
+      void av.offsetWidth;
+      av.classList.add('nodding');
+    }
+    function triggerWink() {
+      const r = $('main-eye-r');
+      r.classList.add('wink');
+      setTimeout(() => r.classList.remove('wink'), 420);
     }
 
-    // Name Gate Logic
-    const nameInput = $('user-name-input');
-    const saveNameBtn = $('btn-save-name');
-
-    function syncNameBtn() {
-      saveNameBtn.disabled = nameInput.value.trim().length === 0;
-    }
-
-    nameInput.addEventListener('input', syncNameBtn);
-    nameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !saveNameBtn.disabled) {
-        saveNameBtn.click();
-      }
+    $('btn-anim-blink').addEventListener('click', triggerBlink);
+    $('btn-anim-nod').addEventListener('click', triggerNod);
+    $('btn-anim-wink').addEventListener('click', triggerWink);
+    $('main-avatar').addEventListener('click', () => {
+      const actions = [triggerBlink, triggerNod, triggerWink];
+      actions[Math.floor(Math.random() * actions.length)]();
     });
 
-    saveNameBtn.addEventListener('click', () => {
-      const cleanName = nameInput.value.trim();
-      if (!cleanName) return;
-      const isFirstTime = !state.name;
-      state.name = cleanName;
-      if (isFirstTime) {
-        state.quote = `${cleanName}, окей, запомнил. Выбери привычки и не сливайся.`;
-      } else {
-        state.quote = `Записал, ${cleanName}. Продолжаем.`;
-      }
+    // AUTH LOGIC
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        $(`auth-panel-${tab.dataset.auth}`).classList.add('active');
+        $('demo-code-hint').style.display = 'none';
+      });
+    });
+
+    function completeAuth(method, label) {
+      state.auth = { method, label };
       saveState();
-      if (state.habits && state.habits.length > 0) {
-        renderDashboard();
-        showScreen('screen-dashboard');
+      if (state.name && state.habits.length > 0) {
+        renderAll();
+        showScreen('screen-dashboard', true);
       } else {
-        showScreen('screen-onboarding');
+        renderSetupChars();
+        showScreen('screen-setup', false);
+      }
+    }
+
+    $('btn-auth-tg').addEventListener('click', () => {
+      const u = $('auth-tg-username').value.trim() || '@demo_user';
+      completeAuth('tg', `Telegram: ${u.startsWith('@') ? u : '@' + u}`);
+    });
+
+    $('btn-auth-email').addEventListener('click', () => {
+      const email = $('auth-email-input').value.trim();
+      if (!email || !email.includes('@')) { alert('Введи корректную почту'); return; }
+      if (!pendingCode) {
+        pendingCode = String(Math.floor(1000 + Math.random() * 9000));
+        $('email-code-wrap').style.display = 'flex';
+        $('btn-auth-email').textContent = 'Подтвердить и войти';
+        $('demo-code-hint').style.display = 'block';
+        $('demo-code-hint').textContent = `Демо-режим: твой код для почты — ${pendingCode}`;
+      } else {
+        const entered = $('auth-email-code').value.trim();
+        if (entered !== pendingCode) { alert('Неверный код'); return; }
+        pendingCode = null;
+        completeAuth('email', `Почта: ${email}`);
       }
     });
 
-    function openNameEditor() {
-      nameInput.value = state.name || '';
-      syncNameBtn();
-      showScreen('screen-name');
-      setTimeout(() => nameInput.focus(), 50);
-    }
+    $('btn-auth-phone').addEventListener('click', () => {
+      const phone = $('auth-phone-input').value.trim();
+      if (phone.length < 7) { alert('Введи номер телефона'); return; }
+      if (!pendingCode) {
+        pendingCode = String(Math.floor(1000 + Math.random() * 9000));
+        $('phone-code-wrap').style.display = 'flex';
+        $('btn-auth-phone').textContent = 'Подтвердить и войти';
+        $('demo-code-hint').style.display = 'block';
+        $('demo-code-hint').textContent = `Демо-режим: твой SMS-код — ${pendingCode}`;
+      } else {
+        const entered = $('auth-phone-code').value.trim();
+        if (entered !== pendingCode) { alert('Неверный код'); return; }
+        pendingCode = null;
+        completeAuth('phone', `Телефон: ${phone}`);
+      }
+    });
 
-    $('btn-change-name-onboarding').addEventListener('click', openNameEditor);
-    $('btn-edit-name').addEventListener('click', openNameEditor);
-
-    // Onboarding Logic
+    // SETUP (Name + Character + Habits)
     const selectedOnboarding = new Set();
 
-    function updateStartBtn() {
-      $('btn-start').disabled = selectedOnboarding.size === 0;
+    function renderSetupChars() {
+      const grid = $('setup-char-grid');
+      grid.innerHTML = '';
+      Object.values(CHARACTERS).forEach(ch => {
+        const card = document.createElement('div');
+        card.className = `char-card ${state.characterId === ch.id ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="avatar mini ${ch.cssClass}">
+            <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="char-name">${ch.name}</div>
+          <div class="char-role">${ch.role}</div>
+        `;
+        card.addEventListener('click', () => {
+          state.characterId = ch.id;
+          renderSetupChars();
+        });
+        grid.appendChild(card);
+      });
     }
 
     document.querySelectorAll('#preset-chips .chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const h = chip.dataset.habit;
         if (selectedOnboarding.has(h)) {
-          selectedOnboarding.delete(h);
-          chip.classList.remove('selected');
-        } else {
-          if (selectedOnboarding.size >= 3) {
-            alert('Для старта хватит 3 привычек, чтобы не выгореть.');
-            return;
-          }
-          selectedOnboarding.add(h);
-          chip.classList.add('selected');
+          selectedOnboarding.delete(h); chip.classList.remove('selected');
+        } else if (selectedOnboarding.size < 3) {
+          selectedOnboarding.add(h); chip.classList.add('selected');
         }
-        updateStartBtn();
       });
     });
 
     $('btn-add-custom').addEventListener('click', () => {
       const val = $('custom-habit-input').value.trim();
-      if (!val) return;
-      if (selectedOnboarding.size >= 3) {
-        alert('Для старта хватит 3 привычек.');
-        return;
-      }
+      if (!val || selectedOnboarding.size >= 3) return;
       selectedOnboarding.add(val);
       const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'chip selected';
-      chip.textContent = val;
-      chip.dataset.habit = val;
-      chip.addEventListener('click', () => {
-        selectedOnboarding.delete(val);
-        chip.remove();
-        updateStartBtn();
-      });
+      chip.type = 'button'; chip.className = 'chip selected'; chip.textContent = val;
+      chip.addEventListener('click', () => { selectedOnboarding.delete(val); chip.remove(); });
       $('preset-chips').appendChild(chip);
       $('custom-habit-input').value = '';
-      updateStartBtn();
     });
 
-    $('btn-start').addEventListener('click', () => {
-      const n = state.name || 'Друг';
-      state.habits = Array.from(selectedOnboarding).map(title => ({ title, done: false }));
-      state.streak = 0;
-      state.mood = 'calm';
-      state.quote = `Окей, ${n}, зафиксировал. Сегодня без отмазок.`;
+    $('btn-finish-setup').addEventListener('click', () => {
+      const n = $('setup-name').value.trim() || 'Друг';
+      state.name = n;
+      state.habits = (selectedOnboarding.size ? Array.from(selectedOnboarding) : ['Пить воду']).map(t => ({ title: t, done: false }));
+      state.quote = getChar().greet(n);
       saveState();
-      renderDashboard();
-      showScreen('screen-dashboard');
+      renderAll();
+      showScreen('screen-dashboard', true);
     });
 
-    // Dashboard Logic
-    function renderDashboard() {
+    // RENDER ALL
+    function renderAll() {
+      const ch = getChar();
       const n = state.name || 'Друг';
-      $('display-name').textContent = n;
-      $('story-name').textContent = n.toUpperCase();
+
+      // Dashboard
       $('streak-count').textContent = state.streak;
-      $('story-streak').textContent = state.streak;
+      $('display-name').textContent = n;
+      $('dash-char-name').textContent = `${ch.name} (${ch.role})`;
+      $('main-avatar').className = `avatar ${ch.cssClass}`;
+      $('story-avatar').className = `avatar ${ch.cssClass}`;
+      $('story-badge').textContent = `${ch.name.toUpperCase()} • ${n.toUpperCase()}`;
       document.body.className = `mood-${state.mood}`;
       $('speech-bubble').textContent = state.quote;
-      $('story-quote').textContent = `«${state.quote}»`;
 
       const list = $('habit-list');
       list.innerHTML = '';
-      state.habits.forEach((habit, idx) => {
+      state.habits.forEach((h, idx) => {
         const el = document.createElement('div');
-        el.className = `habit-item ${habit.done ? 'done' : ''}`;
-        el.innerHTML = `
-          <span class="habit-title">${habit.title}</span>
-          <div class="check-circle">${habit.done ? '✓' : ''}</div>
-        `;
+        el.className = `habit-item ${h.done ? 'done' : ''}`;
+        el.innerHTML = `<span class="habit-title">${h.title}</span><div class="check-circle">${h.done ? '✓' : ''}</div>`;
         el.addEventListener('click', () => toggleHabit(idx));
         list.appendChild(el);
+      });
+
+      // Characters screen
+      const clist = $('characters-list');
+      clist.innerHTML = '';
+      Object.values(CHARACTERS).forEach(c => {
+        const card = document.createElement('div');
+        card.className = `profile-card`;
+        card.style.borderColor = state.characterId === c.id ? 'var(--accent)' : 'var(--card-border)';
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="avatar mini ${c.cssClass}">
+              <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+              <div class="mouth"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px;">${c.name} — ${c.role}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${c.desc}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm ${state.characterId === c.id ? '' : 'btn-secondary'}">
+            ${state.characterId === c.id ? 'Выбран' : 'Выбрать'}
+          </button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          state.characterId = c.id;
+          applyMood('calm', getChar().greet(n));
+          renderAll();
+          showScreen('screen-dashboard', true);
+          triggerNod();
+        });
+        clist.appendChild(card);
+      });
+
+      // Profile screen
+      $('profile-name').textContent = n;
+      $('profile-auth-info').textContent = state.auth ? state.auth.label : 'Гость';
+      $('stat-streak').textContent = state.streak;
+      $('stat-best').textContent = state.bestStreak;
+      $('stat-total-done').textContent = state.totalCompleted;
+      const doneCnt = state.habits.filter(h => h.done).length;
+      const pct = state.habits.length ? Math.round((doneCnt / state.habits.length) * 100) : 0;
+      $('stat-today-pct').textContent = `${pct}%`;
+
+      const plist = $('profile-habit-list');
+      plist.innerHTML = '';
+      state.habits.forEach((h, idx) => {
+        const el = document.createElement('div');
+        el.className = 'habit-item';
+        el.innerHTML = `<span class="habit-title">${h.title}</span><button type="button" class="icon-btn">Удалить</button>`;
+        el.querySelector('button').addEventListener('click', () => {
+          state.habits.splice(idx, 1);
+          saveState();
+          renderAll();
+        });
+        plist.appendChild(el);
       });
     }
 
     function toggleHabit(idx) {
-      const n = state.name || 'Друг';
       const h = state.habits[idx];
+      const ch = getChar();
+      const n = state.name || 'Друг';
       h.done = !h.done;
+
+      if (h.done) {
+        state.totalCompleted += 1;
+        triggerNod();
+      } else {
+        state.totalCompleted = Math.max(0, state.totalCompleted - 1);
+      }
 
       const doneCount = state.habits.filter(x => x.done).length;
       const total = state.habits.length;
@@ -833,92 +1020,81 @@
       if (doneCount === total && total > 0) {
         if (state.lastCompletedDate !== todayStr()) {
           state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
           state.lastCompletedDate = todayStr();
         }
-        const proudQuotes = [
-          `Ладно, ${n}, живи. Стрик спасён — ${state.streak} дн.`,
-          `Ого, ${n} реально сделал всё. Начинаю верить, что ты не сольёшься.`,
-          `Красиво, ${n}. Так держать, завтра проверю снова.`
-        ];
-        applyMood('proud', proudQuotes[state.streak % proudQuotes.length]);
+        applyMood('proud', ch.proud(n, state.streak));
+        triggerWink();
       } else if (doneCount > 0) {
-        applyMood('calm', `${n}, осталось ещё ${total - doneCount}. Не останавливайся.`);
+        applyMood('calm', ch.progress(n, total - doneCount));
       } else {
-        applyMood('suspicious', `${n}, пока ноль галочек. Ты точно собираешься что-то делать?`);
+        applyMood('suspicious', ch.zero(n));
       }
-      renderDashboard();
+      renderAll();
     }
 
-    // Excuse Generator
-    function generateVerdict(text) {
-      const n = state.name || 'Друг';
-      const t = text.toLowerCase();
-      if (t.includes('устал') || t.includes('выгор') || t.includes('работа')) {
-        return { mood: 'suspicious', reply: `${n}, зато на полтора часа в Инсте силы наверняка нашлись. Записываю микро-слив.` };
-      }
-      if (t.includes('голов') || t.includes('заболел') || t.includes('температур') || t.includes('болит')) {
-        return { mood: 'calm', reply: `Окей, ${n}, здоровье не обсуждается. Лечись, но завтра без поблажек.` };
-      }
-      if (t.includes('лень') || t.includes('впадлу') || t.includes('не хотел')) {
-        return { mood: 'disappointed', reply: `Хотя бы честно, ${n}. Но лень ещё никому стрик не спасла. Поднимайся.` };
-      }
-      if (t.includes('время') || t.includes('не успел') || t.includes('дел')) {
-        return { mood: 'suspicious', reply: `${n}, у всех в сутках 24 часа. Признай, что это просто был не приоритет.` };
-      }
-      return { mood: 'disappointed', reply: `${n}, звучит как очень креативная отмазка. Стрик под угрозой — сделай хотя бы одну задачу.` };
-    }
+    $('btn-profile-add-habit').addEventListener('click', () => {
+      const val = $('profile-new-habit').value.trim();
+      if (!val) return;
+      state.habits.push({ title: val, done: false });
+      $('profile-new-habit').value = '';
+      saveState();
+      renderAll();
+    });
 
+    // Excuse modal
     $('btn-open-excuse').addEventListener('click', () => {
       $('excuse-modal').classList.add('open');
       $('excuse-input').focus();
     });
-    $('btn-close-excuse').addEventListener('click', () => {
-      $('excuse-modal').classList.remove('open');
-    });
+    $('btn-close-excuse').addEventListener('click', () => $('excuse-modal').classList.remove('open'));
     $('btn-submit-excuse').addEventListener('click', () => {
-      const text = $('excuse-input').value.trim();
-      if (!text) return;
-      const verdict = generateVerdict(text);
-      applyMood(verdict.mood, verdict.reply);
+      if (!$('excuse-input').value.trim()) return;
+      applyMood('disappointed', getChar().excuse(state.name || 'Друг'));
       $('excuse-input').value = '';
       $('excuse-modal').classList.remove('open');
+      triggerBlink();
     });
 
-    // Share & Reset
+    // Share, Nav, Logout
     $('btn-open-share').addEventListener('click', () => {
-      const n = state.name || 'Друг';
-      $('story-name').textContent = n.toUpperCase();
       $('story-streak').textContent = state.streak;
       $('story-quote').textContent = `«${state.quote}»`;
-      showScreen('screen-share');
+      showScreen('screen-share', false);
     });
-    $('btn-back-dashboard').addEventListener('click', () => {
-      showScreen('screen-dashboard');
+    $('btn-back-dashboard').addEventListener('click', () => showScreen('screen-dashboard', true));
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderAll();
+        showScreen(btn.dataset.nav, true);
+      });
     });
-    $('btn-reset').addEventListener('click', () => {
-      if (confirm('Точно сбросить все привычки и стрик? Имя сохраню.')) {
-        state.habits = [];
-        state.streak = 0;
-        state.mood = 'calm';
-        state.lastCompletedDate = null;
-        state.quote = `${state.name || 'Друг'}, начали с чистого листа. Выбирай привычки.`;
+
+    $('btn-logout').addEventListener('click', () => {
+      if (confirm('Выйти из аккаунта?')) {
+        state.auth = null;
         saveState();
-        selectedOnboarding.clear();
-        document.querySelectorAll('#preset-chips .chip').forEach(c => c.classList.remove('selected'));
-        updateStartBtn();
-        showScreen('screen-onboarding');
+        pendingCode = null;
+        $('email-code-wrap').style.display = 'none';
+        $('phone-code-wrap').style.display = 'none';
+        $('btn-auth-email').textContent = 'Получить код';
+        $('btn-auth-phone').textContent = 'Отправить SMS-код';
+        $('demo-code-hint').style.display = 'none';
+        showScreen('screen-auth', false);
       }
     });
 
-    // Init
+    // INIT
     loadState();
-    if (!state.name || !state.name.trim()) {
-      showScreen('screen-name');
-    } else if (state.habits && state.habits.length > 0) {
-      renderDashboard();
-      showScreen('screen-dashboard');
+    if (!state.auth) {
+      showScreen('screen-auth', false);
+    } else if (!state.name || state.habits.length === 0) {
+      renderSetupChars();
+      showScreen('screen-setup', false);
     } else {
-      showScreen('screen-onboarding');
+      renderAll();
+      showScreen('screen-dashboard', true);
     }
   </script>
 </body>
